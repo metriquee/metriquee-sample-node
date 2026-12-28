@@ -1,0 +1,21 @@
+{
+  "name": "metriquee-sample-node",
+  "version": "0.1.0-sample",
+  "description": "Sample Express app instrumented with @metriquee/node",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "sdk": "npm --prefix ../metriquee-node install && npm --prefix ../metriquee-node run build && npm install --no-save --install-links ../metriquee-node",
+    "start": "node --env-file-if-exists=.env --import ./src/instrument.js src/app.js",
+    "traffic": "node traffic.js"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "express": "^5.3.0",
+    "pino": "^10.4.0"
+  }
+}
