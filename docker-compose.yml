@@ -1,0 +1,24 @@
+name: metriquee-sample-node
+# Runs the sample next to a running Metriquee stack (metriquee-self-hosted/infrastructure), on that stack's
+# network so it can reach the ingest API as http://ingest-api:8080. See README.md.
+
+services:
+  sample-node:
+    image: metriquee-local/sample-node:dev
+    build:
+      context: ..
+      dockerfile: metriquee-sample-node/Dockerfile
+    container_name: metriquee-sample-node
+    hostname: sample-node-docker # the "host" of its events
+    restart: unless-stopped
+    networks: [metriquee-net]
+    ports:
+      - "${SAMPLE_NODE_PORT:-5081}:8080"
+    environment:
+      METRIQUEE_CONNECTION_STRING: "http://${METRIQUEE_API_KEY:?Set METRIQUEE_API_KEY to the key from the dashboard}@ingest-api:8080"
+
+networks:
+  metriquee-net:
+    external: true
+    # The stack's network: <compose project>_metriquee-net. The E2E run uses its own project.
+    name: ${METRIQUEE_NETWORK:-metriquee-platform_metriquee-net}

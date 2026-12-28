@@ -1,0 +1,8 @@
+# The build context is the whole main folder: send only the two checkouts the image needs.
+*
+!metriquee-node/
+!metriquee-sample-node/
+**/node_modules/
+**/dist/
+**/.git/
+**/.env*
